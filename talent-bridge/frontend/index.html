@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalentBridge — Job Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- ===== LANDING PAGE ===== -->
+<div id="landing">
+  <nav class="nav">
+    <div class="logo">Talent<span>Bridge</span></div>
+    <div class="nav-links">
+      <button class="btn btn-ghost" onclick="showModal('login')">Sign In</button>
+      <button class="btn btn-primary" onclick="showModal('register')">Get Started →</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-badge">✦ 2026's Most Trusted Job Platform</div>
+    <h1>
+      Find Your <span class="gradient">Dream Career</span><br>or Perfect Hire
+    </h1>
+    <p>TalentBridge connects ambitious professionals with forward-thinking companies. Post jobs, build profiles, and make meaningful connections.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary btn-lg" onclick="showModal('register')">🚀 Start as Candidate</button>
+      <button class="btn btn-outline btn-lg" onclick="showModal('employer-register')">🏢 Hire Talent</button>
+    </div>
+  </section>
+</div>
+
+<!-- ===== MODALS ===== -->
+<div id="modal-overlay" class="modal-overlay hidden" onclick="if(event.target.id==='modal-overlay') closeModal()">
+  <!-- Login Modal -->
+  <div id="modal-login" class="modal hidden">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-header">
+      <h2>Sign In</h2>
+      <p style="color:var(--muted);margin-top:0.5rem">Welcome back to TalentBridge</p>
+    </div>
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group"><label>Email Address</label><input class="form-control" id="login-email" type="email" placeholder="your@email.com" required></div>
+      <div class="form-group"><label>Password</label><input class="form-control" id="login-password" type="password" placeholder="••••••••" required></div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer">
+          <input type="radio" name="role" value="candidate" checked onchange="state.loginRole='candidate'">
+          <span>Joining as Job Seeker</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;margin-top:0.5rem">
+          <input type="radio" name="role" value="employer" onchange="state.loginRole='employer'">
+          <span>Joining as Employer</span>
+        </label>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Sign In →</button>
+      <p style="text-align:center;margin-top:1rem;font-size:0.88rem;color:var(--muted)">Don't have an account? <a href="#" onclick="showModal('register'); return false" style="color:var(--accent)">Create one</a></p>
+    </form>
+  </div>
+
+  <!-- Candidate Register Modal -->
+  <div id="modal-register" class="modal hidden">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-header">
+      <h2>Join as a Job Seeker</h2>
+      <p style="color:var(--muted);margin-top:0.5rem">Find your next opportunity</p>
+    </div>
+    <form onsubmit="handleCandidateRegister(event)">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input class="form-control" id="c-fname" placeholder="First name" required></div>
+        <div class="form-group"><label>Last Name</label><input class="form-control" id="c-lname" placeholder="Last name" required></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input class="form-control" id="c-email" type="email" placeholder="your@email.com" required></div>
+      <div class="form-group"><label>Password</label><input class="form-control" id="c-password" type="password" placeholder="••••••••" required></div>
+      <div class="form-group"><label>Job Title / Role</label><input class="form-control" id="c-title" placeholder="e.g. Full Stack Developer" required></div>
+      <button class="btn btn-primary btn-block" type="submit">Create Account →</button>
+      <p style="text-align:center;margin-top:1rem;font-size:0.88rem;color:var(--muted)">Already have an account? <a href="#" onclick="showModal('login'); return false" style="color:var(--accent)">Sign in</a></p>
+    </form>
+  </div>
+
+  <!-- Employer Register Modal -->
+  <div id="modal-employer-register" class="modal hidden">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-header">
+      <h2>Join as an Employer</h2>
+      <p style="color:var(--muted);margin-top:0.5rem">Find top talent for your team</p>
+    </div>
+    <form onsubmit="handleEmployerRegister(event)">
+      <div class="form-group"><label>Company Name</label><input class="form-control" id="e-company" placeholder="Your company name" required></div>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input class="form-control" id="e-fname" placeholder="First name" required></div>
+        <div class="form-group"><label>Last Name</label><input class="form-control" id="e-lname" placeholder="Last name" required></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input class="form-control" id="e-email" type="email" placeholder="your@email.com" required></div>
+      <div class="form-group"><label>Password</label><input class="form-control" id="e-password" type="password" placeholder="••••••••" required></div>
+      <div class="form-group"><label>Industry</label><select class="form-control" id="e-industry" required><option value="">Select industry</option><option>Technology</option><option>Finance</option><option>Healthcare</option><option>E-commerce</option></select></div>
+      <button class="btn btn-primary btn-block" type="submit">Create Account →</button>
+      <p style="text-align:center;margin-top:1rem;font-size:0.88rem;color:var(--muted)">Already have an account? <a href="#" onclick="showModal('login'); return false" style="color:var(--accent)">Sign in</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- Main application markup (candidate + employer dashboards, modals, toasts) -->
+
+  <!-- ===== CANDIDATE DASHBOARD ===== -->
+  <div id="candidate-app" class="app-layout hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">Talent<span>Bridge</span></div>
+      <div class="sidebar-section">Main</div>
+      <button class="nav-item active" onclick="showSection('c', 'dashboard', this)"><span class="icon">📊</span> Dashboard</button>
+      <button class="nav-item" onclick="showSection('c', 'search', this)"><span class="icon">🔍</span> Browse Jobs</button>
+      <button class="nav-item" onclick="showSection('c', 'applications', this)"><span class="icon">📋</span> My Applications</button>
+      <div class="sidebar-section">Profile</div>
+      <button class="nav-item" onclick="showSection('c', 'profile', this)"><span class="icon">👤</span> My Profile</button>
+      <button class="nav-item" onclick="showSection('c', 'resume', this)"><span class="icon">📄</span> Resume Builder</button>
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="avatar" id="c-avatar">AC</div>
+          <div class="user-info">
+            <div class="name" id="c-username">Alex Chen</div>
+            <div class="role">Job Seeker</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;margin-top:0.5rem;" onclick="logout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+      <!-- Dashboard -->
+      <div id="c-dashboard" class="section active">
+        <div class="page-header">
+          <div>
+            <div class="page-title" id="c-welcome">Good morning, Alex 👋</div>
+            <div class="page-sub">Here's your job search overview</div>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card blue">
+            <div class="stat-icon">📤</div>
+            <div class="stat-val" id="c-stat-apps">0</div>
+            <div class="stat-label">Applications Sent</div>
+            <div class="stat-trend">↑ This week</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">✅</div>
+            <div class="stat-val" id="c-stat-short">0</div>
+            <div class="stat-label">Shortlisted</div>
+          </div>
+          <div class="stat-card purple">
+            <div class="stat-icon">🔍</div>
+            <div class="stat-val">12,400</div>
+            <div class="stat-label">Open Jobs</div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-icon">💬</div>
+            <div class="stat-val" id="c-stat-review">0</div>
+            <div class="stat-label">Under Review</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;flex-wrap:wrap;">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Profile Completion</div>
+              <span style="font-size:0.82rem;color:var(--accent)" id="profile-pct">45%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="profile-bar" style="width:45%"></div></div>
+            <p style="font-size:0.82rem;color:var(--muted);margin-top:0.75rem">Complete your profile to stand out to employers. Add skills, experience and upload your CV.</p>
+            <button class="btn btn-outline btn-sm" style="margin-top:0.75rem" onclick="showSection('c','profile',null)">Complete Profile →</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">Recent Activity</div></div>
+            <div id="c-activity" style="color:var(--muted);font-size:0.88rem">No activity yet. Start applying to jobs!</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem">
+          <div class="card-header">
+            <div class="card-title">Recommended Jobs</div>
+            <button class="btn btn-ghost btn-sm" onclick="showSection('c','search',null)">View All</button>
+          </div>
+          <div id="c-recommended-jobs"></div>
+        </div>
+      </div>
+
+      <!-- Browse Jobs -->
+      <div id="c-search" class="section">
+        <div class="page-header">
+          <div><div class="page-title">Browse Jobs</div><div class="page-sub">Discover your next opportunity</div></div>
+        </div>
+        <div class="search-bar">
+          <div class="search-input-wrap" style="flex:2">
+            <input type="text" class="form-control" id="job-search-input" placeholder="Job title, skills, keywords..." oninput="filterJobs()">
+          </div>
+          <div class="search-input-wrap">
+            <input type="text" class="form-control" placeholder="Location...">
+          </div>
+        </div>
+        <div class="filter-row">
+          <select class="form-control" onchange="filterJobs()" id="filter-type">
+            <option value="">All Types</option>
+            <option>Full-time</option>
+            <option>Part-time</option>
+            <option>Remote</option>
+            <option>Contract</option>
+            <option>Internship</option>
+          </select>
+          <select class="form-control" onchange="filterJobs()" id="filter-exp">
+            <option value="">Experience Level</option>
+            <option>Entry Level</option>
+            <option>Mid Level</option>
+            <option>Senior Level</option>
+          </select>
+          <select class="form-control" onchange="filterJobs()" id="filter-cat">
+            <option value="">All Categories</option>
+            <option>Engineering</option>
+            <option>Design</option>
+            <option>Marketing</option>
+            <option>Finance</option>
+            <option>Data Science</option>
+          </select>
+        </div>
+        <div id="c-jobs-list" class="jobs-grid"></div>
+        <div class="pagination" id="c-pagination"></div>
+      </div>
+
+      <!-- Applications -->
+      <div id="c-applications" class="section">
+        <div class="page-header">
+          <div><div class="page-title">My Applications</div><div class="page-sub">Track all your job applications</div></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Applied On</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="c-app-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Profile -->
+      <div id="c-profile" class="section">
+        <div class="page-header">
+          <div><div class="page-title">My Profile</div><div class="page-sub">Manage your professional information</div></div>
+          <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+        </div>
+
+        <div class="profile-header">
+          <div class="profile-avatar" id="profile-av">AC</div>
+          <div class="profile-name" id="profile-display-name">Alex Chen</div>
+          <div class="profile-title" id="profile-display-title">Full Stack Developer</div>
+          <div class="skills-list" id="profile-skills-display"></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:1rem">Personal Information</div>
+            <div class="form-group"><label>Full Name</label><input class="form-control" id="p-name" placeholder="Your full name"></div>
+            <div class="form-group"><label>Job Title</label><input class="form-control" id="p-title" placeholder="e.g. Software Engineer"></div>
+            <div class="form-group"><label>Location</label><input class="form-control" id="p-location" placeholder="City, Country"></div>
+            <div class="form-group"><label>Phone</label><input class="form-control" id="p-phone" placeholder="+91 XXXXX XXXXX"></div>
+            <div class="form-group"><label>LinkedIn URL</label><input class="form-control" id="p-linkedin" placeholder="linkedin.com/in/yourname"></div>
+            <div class="form-group"><label>About Me</label><textarea class="form-control" id="p-bio" placeholder="Write a brief professional summary..."></textarea></div>
+          </div>
+          <div>
+            <div class="card" style="margin-bottom:1rem">
+              <div class="card-title" style="margin-bottom:1rem">Skills</div>
+              <div class="form-group">
+                <label>Add Skills (comma separated)</label>
+                <input class="form-control" id="p-skills" placeholder="React, Node.js, Python, SQL...">
+              </div>
+            </div>
+            <div class="card" style="margin-bottom:1rem">
+              <div class="card-title" style="margin-bottom:1rem">Upload CV / Resume</div>
+              <div class="file-upload">
+                <input type="file" accept=".pdf" onchange="handleFileUpload(this)">
+                <span class="upload-icon">📎</span>
+                <p><span>Click to upload</span> or drag & drop</p>
+                <p style="font-size:0.75rem;margin-top:0.25rem">PDF only, max 5MB</p>
+              </div>
+              <div id="cv-status" style="margin-top:0.75rem;font-size:0.82rem;color:var(--success)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resume Builder -->
+      <div id="c-resume" class="section">
+        <div class="page-header">
+          <div><div class="page-title">Resume Builder</div><div class="page-sub">Build your experience timeline</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+          <div>
+            <div class="card" style="margin-bottom:1rem">
+              <div class="card-title" style="margin-bottom:1rem">🏢 Work Experience</div>
+              <div id="exp-list"></div>
+              <button class="btn btn-outline btn-sm" style="margin-top:0.75rem" onclick="addExperience()">+ Add Experience</button>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:1rem">🎓 Education</div>
+              <div id="edu-list"></div>
+              <button class="btn btn-outline btn-sm" style="margin-top:0.75rem" onclick="addEducation()">+ Add Education</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:1rem">Preview</div>
+            <div style="background:var(--surface2);border-radius:10px;padding:1.5rem;font-size:0.88rem;line-height:1.7">
+              <div style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;" id="rv-name">Alex Chen</div>
+              <div style="color:var(--accent);font-size:0.85rem;" id="rv-title">Full Stack Developer</div>
+              <hr style="border:none;border-top:1px solid var(--border2);margin:1rem 0">
+              <div id="rv-exp" style="color:var(--muted)">No experience added yet</div>
+              <hr style="border:none;border-top:1px solid var(--border2);margin:1rem 0">
+              <div id="rv-edu" style="color:var(--muted)">No education added yet</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Mobile Nav -->
+    <nav class="mobile-nav">
+      <button class="nav-item" onclick="showSection('c','dashboard',this)"><span class="icon">📊</span>Home</button>
+      <button class="nav-item" onclick="showSection('c','search',this)"><span class="icon">🔍</span>Jobs</button>
+      <button class="nav-item" onclick="showSection('c','applications',this)"><span class="icon">📋</span>Applied</button>
+      <button class="nav-item" onclick="showSection('c','profile',this)"><span class="icon">👤</span>Profile</button>
+    </nav>
+  </div>
+
+  <!-- ===== EMPLOYER DASHBOARD ===== -->
+  <div id="employer-app" class="app-layout hidden">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Talent<span>Bridge</span></div>
+      <div class="sidebar-section">Main</div>
+      <button class="nav-item active" onclick="showSection('e', 'dashboard', this)"><span class="icon">📊</span> Dashboard</button>
+      <button class="nav-item" onclick="showSection('e', 'jobs', this)"><span class="icon">💼</span> My Job Posts</button>
+      <button class="nav-item" onclick="showSection('e', 'post', this)"><span class="icon">➕</span> Post a Job</button>
+      <button class="nav-item" onclick="showSection('e', 'applicants', this)"><span class="icon">👥</span> All Applicants</button>
+      <div class="sidebar-section">Company</div>
+      <button class="nav-item" onclick="showSection('e', 'company', this)"><span class="icon">🏢</span> Company Profile</button>
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div class="avatar" id="e-avatar" style="background:linear-gradient(135deg,#7c3aed,#4f6ef7)">AC</div>
+          <div class="user-info">
+            <div class="name" id="e-username">Acme Corp</div>
+            <div class="role">Employer</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" style="width:100%;justify-content:center;margin-top:0.5rem;" onclick="logout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- Employer Dashboard -->
+      <div id="e-dashboard" class="section active">
+        <div class="page-header">
+          <div>
+            <div class="page-title" id="e-welcome">Employer Dashboard</div>
+            <div class="page-sub">Manage your talent pipeline</div>
+          </div>
+          <button class="btn btn-primary" onclick="showSection('e','post',null)">+ Post a Job</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card blue">
+            <div class="stat-icon">💼</div>
+            <div class="stat-val" id="e-stat-jobs">0</div>
+            <div class="stat-label">Active Jobs</div>
+          </div>
+          <div class="stat-card purple">
+            <div class="stat-icon">📨</div>
+            <div class="stat-val" id="e-stat-apps">0</div>
+            <div class="stat-label">Total Applicants</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon">✅</div>
+            <div class="stat-val" id="e-stat-short">0</div>
+            <div class="stat-label">Shortlisted</div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-val" id="e-stat-pend">0</div>
+            <div class="stat-label">Pending Review</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">Recent Job Posts</div><button class="btn btn-ghost btn-sm" onclick="showSection('e','jobs',null)">View All</button></div>
+          <div id="e-recent-jobs"></div>
+        </div>
+      </div>
+
+      <!-- Job Posts -->
+      <div id="e-jobs" class="section">
+        <div class="page-header">
+          <div><div class="page-title">My Job Posts</div><div class="page-sub">Manage all your listings</div></div>
+          <button class="btn btn-primary" onclick="showSection('e','post',null)">+ Post a Job</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Job Title</th>
+                <th>Type</th>
+                <th>Applicants</th>
+                <th>Status</th>
+                <th>Posted</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="e-jobs-table"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Post Job -->
+      <div id="e-post" class="section">
+        <div class="page-header">
+          <div><div class="page-title" id="post-form-title">Post a New Job</div><div class="page-sub">Reach thousands of qualified candidates</div></div>
+        </div>
+        <div class="card post-job-form">
+          <form onsubmit="handlePostJob(event)" id="job-form">
+            <div class="form-group"><label>Job Title *</label><input class="form-control" id="jf-title" placeholder="e.g. Senior React Developer" required></div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Job Type *</label>
+                <select class="form-control" id="jf-type">
+                  <option>Full-time</option><option>Part-time</option><option>Remote</option><option>Contract</option><option>Internship</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <select class="form-control" id="jf-cat">
+                  <option>Engineering</option><option>Design</option><option>Marketing</option><option>Finance</option><option>Data Science</option><option>HR</option><option>Sales</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Location</label><input class="form-control" id="jf-location" placeholder="New Delhi / Remote"></div>
+              <div class="form-group"><label>Experience Level</label>
+                <select class="form-control" id="jf-exp"><option>Entry Level</option><option>Mid Level</option><option>Senior Level</option><option>Lead / Principal</option></select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Salary Min (₹ LPA)</label><input type="number" class="form-control" id="jf-sal-min" placeholder="8"></div>
+              <div class="form-group"><label>Salary Max (₹ LPA)</label><input type="number" class="form-control" id="jf-sal-max" placeholder="15"></div>
+            </div>
+            <div class="form-group"><label>Job Description *</label><textarea class="form-control" id="jf-desc" style="min-height:140px" placeholder="Describe the role, responsibilities, and what makes this opportunity exciting..." required></textarea></div>
+            <div class="form-group"><label>Required Skills (comma separated)</label><input class="form-control" id="jf-skills" placeholder="React, TypeScript, Node.js, PostgreSQL"></div>
+            <div class="form-group"><label>Application Deadline</label><input type="date" class="form-control" id="jf-deadline"></div>
+            <div style="display:flex;gap:0.75rem;margin-top:0.5rem">
+              <button type="submit" class="btn btn-primary">Publish Job</button>
+              <button type="button" class="btn btn-ghost" onclick="resetJobForm()">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- All Applicants -->
+      <div id="e-applicants" class="section">
+        <div class="page-header">
+          <div><div class="page-title">All Applicants</div><div class="page-sub">Review and manage candidates</div></div>
+        </div>
+        <div class="search-bar">
+          <select class="form-control" id="filter-job-select" style="max-width:280px" onchange="renderApplicants()">
+            <option value="">All Jobs</option>
+          </select>
+          <select class="form-control" style="max-width:180px" id="filter-app-status" onchange="renderApplicants()">
+            <option value="">All Statuses</option>
+            <option>Pending</option>
+            <option>Under Review</option>
+            <option>Shortlisted</option>
+            <option>Rejected</option>
+          </select>
+        </div>
+        <div id="applicants-list"></div>
+      </div>
+
+      <!-- Company Profile -->
+      <div id="e-company" class="section">
+        <div class="page-header">
+          <div><div class="page-title">Company Profile</div><div class="page-sub">How candidates see your company</div></div>
+          <button class="btn btn-primary" onclick="saveCompanyProfile()">Save Changes</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:1rem">Company Information</div>
+            <div class="form-group"><label>Company Name</label><input class="form-control" id="cp-name" placeholder="Acme Corp"></div>
+            <div class="form-group"><label>Industry</label><select class="form-control" id="cp-industry"><option>Technology</option><option>Finance</option><option>Healthcare</option><option>Education</option><option>E-commerce</option></select></div>
+            <div class="form-group"><label>Company Size</label><select class="form-control" id="cp-size"><option>1-10</option><option>11-50</option><option>51-200</option><option>201-500</option><option>500+</option></select></div>
+            <div class="form-group"><label>Headquarters</label><input class="form-control" id="cp-hq" placeholder="Mumbai, India"></div>
+            <div class="form-group"><label>Website</label><input class="form-control" id="cp-web" placeholder="https://company.com"></div>
+            <div class="form-group"><label>About Company</label><textarea class="form-control" id="cp-about" placeholder="What makes your company a great place to work?"></textarea></div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:1rem">Preview</div>
+            <div style="background:var(--surface2);border-radius:10px;padding:1.5rem">
+              <div style="width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.5rem;color:white;margin-bottom:1rem" id="cp-logo-prev">A</div>
+              <div style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800" id="cp-name-prev">Acme Corp</div>
+              <div style="color:var(--muted);font-size:0.85rem;margin-top:0.25rem" id="cp-ind-prev">Technology</div>
+              <div style="margin-top:1rem;font-size:0.85rem;color:var(--muted);line-height:1.6" id="cp-about-prev">Your company description will appear here.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <nav class="mobile-nav">
+      <button class="nav-item" onclick="showSection('e','dashboard',this)"><span class="icon">📊</span>Home</button>
+      <button class="nav-item" onclick="showSection('e','jobs',this)"><span class="icon">💼</span>Jobs</button>
+      <button class="nav-item" onclick="showSection('e','post',this)"><span class="icon">➕</span>Post</button>
+      <button class="nav-item" onclick="showSection('e','applicants',this)"><span class="icon">👥</span>Applicants</button>
+    </nav>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Job Detail Modal -->
+  <div id="job-detail-overlay" class="modal-overlay hidden" onclick="closeJobDetail(event)">
+    <div class="modal" style="max-width:600px" id="job-detail-modal">
+      <button class="modal-close" onclick="document.getElementById('job-detail-overlay').classList.add('hidden')">✕</button>
+      <div id="job-detail-content"></div>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
